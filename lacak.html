@@ -5,18 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Lacak Pesanan | WashWish U Were Here!</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&amp;family=DM+Sans:wght@400;500;700&amp;display=swap">
-  <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/layout.css">
-  <link rel="stylesheet" href="css/components.css">
-  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
   <script defer src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-  <script defer src="js/data.js"></script>
-  <script defer src="js/storage.js"></script>
-  <script defer src="js/ui.js"></script>
-  <script defer src="js/jquery-fitur.js"></script>
-  <script defer src="js/lacak.js"></script>
+  <script defer src="script.js"></script>
 </head>
-<body>
+<body data-halaman="lacak">
   <header>
     <div class="bilah-nav">
       <a class="logo" href="index.html">WashWish <span>U Were Here!</span></a>
@@ -53,6 +47,8 @@
       <article>
         <h2>Pesanan <span data-field="kode"></span></h2>
         <dl>
+          <dt>Dipesan pada</dt>
+          <dd data-field="dibuat"></dd>
           <dt>Nama pelanggan</dt>
           <dd data-field="nama"></dd>
           <dt>Layanan</dt>

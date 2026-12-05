@@ -1,0 +1,736 @@
+/* ==========================================================
+   1. DASAR (variabel, reset, tipografi)
+   ========================================================== */
+/* Palet utama dan nilai yang dipakai bersama di empat halaman. */
+:root {
+  --krem: #F6F1E7;
+  --teal: #1F4D4A;
+  --jingga: #F26B38;
+  --tinta: #1B2B2A;
+  --krem-tua: #EAE2D0;
+  --putih: #FFFDF8;
+  --jingga-tua: #963B16;
+  --cokelat: #552B1C;
+  --judul: "Bricolage Grotesque", system-ui, sans-serif;
+  --isi: "DM Sans", system-ui, sans-serif;
+  --radius: 12px;
+  --garis: 2px solid var(--teal);
+  --bayangan: 4px 4px 0 var(--teal);
+  --lebar: 72rem;
+  --tepi: clamp(1rem, 4vw, 3rem);
+  --jarak-bagian: clamp(2.75rem, 7vw, 6rem);
+}
+
+/* Padding dan border termasuk dalam ukuran elemen. */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+/* Halaman pendek tetap menempatkan footer di bawah. */
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--krem);
+  color: var(--tinta);
+  font: 400 clamp(1rem, .96rem + .2vw, 1.125rem)/1.6 var(--isi);
+  overflow-wrap: anywhere;
+}
+
+/* Jarak antarbagian diatur di layout.css. */
+h1, h2, h3, p, ul, ol, dl, dd, figure, fieldset {
+  margin: 0;
+}
+
+/* Judul memakai ukuran lentur dan jarak baris rapat. */
+h1, h2, h3, legend {
+  color: var(--teal);
+  font-family: var(--judul);
+  font-weight: 700;
+  line-height: 1.12;
+}
+
+h1 { font-size: clamp(2.4rem, 6vw, 4.75rem); }
+h2 { font-size: clamp(1.8rem, 4vw, 3rem); }
+h3, legend { font-size: clamp(1.25rem, 2vw, 1.6rem); }
+
+/* Gambar yang belum tersedia tetap memiliki ruang. */
+img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: var(--krem-tua);
+  color: var(--teal);
+}
+
+/* Kontrol mewarisi huruf halaman. */
+button, input, select, textarea { font: inherit; }
+button { cursor: pointer; }
+a { color: var(--teal); text-underline-offset: .2em; }
+
+/* Cincin fokus berlaku juga pada tautan dan area tabel. */
+:focus-visible {
+  outline: 3px solid var(--jingga);
+  outline-offset: 3px;
+}
+
+/* Atribut HTML ini tetap menang terhadap aturan grid dan flex. */
+[hidden] { display: none !important; }
+
+/* ==========================================================
+   2. TATA LETAK
+   ========================================================== */
+/* Kontainer membatasi panjang baris dengan ruang tepi di ponsel. */
+main, .bilah-nav, footer > p {
+  width: min(calc(100% - 2 * var(--tepi)), var(--lebar));
+  margin-inline: auto;
+}
+
+main {
+  flex: 1;
+  min-width: 0;
+  padding-block: var(--jarak-bagian);
+}
+
+main > section + section { margin-top: var(--jarak-bagian); }
+main > h1 { margin-bottom: 1rem; }
+section > h2 { margin-bottom: 1.25rem; }
+
+/* Logo dan tombol berbagi baris pertama di layar kecil. */
+body > header, body > footer {
+  background: var(--teal);
+  color: var(--krem);
+}
+
+.bilah-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  padding-block: .85rem;
+}
+
+/* Tagline menjadi baris kedua pada logo. */
+.logo {
+  color: var(--krem);
+  font: 700 1.85rem/1 var(--judul);
+  text-decoration: none;
+}
+
+.logo span {
+  display: block;
+  margin-top: .25rem;
+  color: var(--jingga);
+  font: 700 .85rem/1.1 var(--isi);
+}
+
+/* JS menambahkan .buka pada nav ketika tombol menu ditekan. */
+.bilah-nav nav { display: none; width: 100%; }
+.bilah-nav nav.buka { display: block; }
+
+nav ul {
+  display: flex;
+  flex-direction: column;
+  gap: .25rem;
+  list-style: none;
+  padding: 0;
+}
+
+nav a {
+  display: inline-block;
+  padding: .5rem 0;
+  border-bottom: 4px solid transparent;
+  color: var(--krem);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+nav a.aktif, nav a:hover { border-bottom-color: var(--jingga); }
+
+/* Hero satu kolom dengan teks dan gambar sebagai dua kelompok. */
+#hero {
+  display: grid;
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4.5rem);
+}
+
+#hero h1 {
+  font-size: clamp(3.1rem, 8vw, 7rem);
+  letter-spacing: -.06em;
+}
+
+.tagline {
+  margin-bottom: 1rem;
+  color: var(--jingga-tua);
+  font: 700 clamp(2rem, 5vw, 4rem)/1.05 var(--judul);
+  letter-spacing: -.04em;
+}
+
+.aksi-hero, .toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 1rem;
+  margin-block: 1.5rem;
+}
+
+/* Bayangan padat membentuk bingkai yang bergeser dari gambar. */
+.bingkai-hero {
+  position: relative;
+  margin: .75rem 1.3rem 1rem .6rem;
+}
+
+.bingkai-hero img {
+  aspect-ratio: 5 / 4;
+  border: var(--garis);
+  border-radius: var(--radius);
+  box-shadow: 8px 8px 0 var(--krem), 10px 10px 0 var(--teal);
+}
+
+/* Dua lingkaran tipis berada di dalam ruang tepi bingkai. */
+.bingkai-hero::before, .bingkai-hero::after {
+  content: "";
+  position: absolute;
+  border: 2px solid var(--teal);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.bingkai-hero::before {
+  width: 3rem;
+  height: 3rem;
+  right: -1rem;
+  top: -.8rem;
+}
+
+.bingkai-hero::after {
+  width: 1.35rem;
+  height: 1.35rem;
+  right: -.95rem;
+  top: 2.6rem;
+  border-color: var(--jingga-tua);
+}
+
+/* Grid dimulai dari satu kolom agar isi mudah dibaca di ponsel. */
+#daftarLayanan, .statistik, .panel-pemesanan {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.panel-pemesanan > *, .toolbar > * { min-width: 0; }
+
+/* Garis vertikal menyambungkan nomor langkah pada ponsel. */
+#cara-kerja ol {
+  padding: 0;
+  list-style: none;
+  counter-reset: langkah;
+  display: grid;
+}
+
+#cara-kerja li {
+  position: relative;
+  counter-increment: langkah;
+  padding: 0 0 1.5rem 3.5rem;
+}
+
+#cara-kerja li::before {
+  content: counter(langkah, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--krem);
+  -webkit-text-stroke: 1.5px var(--teal);
+  font: 700 2.5rem/1 var(--judul);
+}
+
+#cara-kerja li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 1.25rem;
+  top: 2.7rem;
+  bottom: .3rem;
+  border-left: 2px dashed var(--teal);
+}
+
+#cara-kerja strong { display: block; color: var(--teal); }
+
+/* Footer mempertahankan warna navigasi. */
+footer { padding-block: 2rem; }
+footer a { color: var(--jingga); }
+
+/* ==========================================================
+   3. KOMPONEN
+   ========================================================== */
+/* Tombol utama dan tombol navigasi. */
+button, .tombol {
+  display: inline-block;
+  max-width: 100%;
+  min-height: 44px;
+  padding: .65rem 1rem;
+  border: var(--garis);
+  border-radius: var(--radius);
+  background: var(--jingga);
+  color: var(--tinta);
+  box-shadow: var(--bayangan);
+  font-weight: 700;
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+.sekunder, #btnKeluar, #btnTutupModal {
+  background: var(--teal);
+  color: var(--krem);
+}
+
+.menu-toggle {
+  border-color: var(--krem);
+  background: var(--teal);
+  color: var(--krem);
+}
+
+/* Kartu, panel ringkasan, dan hasil pelacakan. */
+#daftarLayanan > *, .kartu-statistik, #ringkasanBiaya, #hasilLacak article {
+  padding: clamp(1rem, 3vw, 1.65rem);
+  border: var(--garis);
+  border-radius: var(--radius);
+  background: var(--krem);
+  box-shadow: var(--bayangan);
+}
+
+#daftarLayanan > * {
+  display: grid;
+  gap: .75rem;
+  justify-items: start;
+}
+
+#daftarLayanan img {
+  aspect-ratio: 4 / 3;
+  border-radius: 8px;
+}
+
+#daftarLayanan .harga {
+  color: var(--jingga);
+  -webkit-text-stroke: .6px var(--cokelat);
+  font: 700 clamp(2rem, 4vw, 3rem)/1.1 var(--judul);
+}
+
+#daftarLayanan .durasi { font-size: .9rem; }
+
+/* Kartu merespons mouse dan fokus keyboard pada tautan di dalamnya. */
+button:hover, .tombol:hover, #daftarLayanan > :hover,
+#daftarLayanan > :focus-within, .kartu-statistik:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--teal);
+}
+
+button:active, .tombol:active, #daftarLayanan > :active, .kartu-statistik:active {
+  transform: translate(0, 0);
+  box-shadow: 2px 2px 0 var(--teal);
+}
+
+/* Kolom formulir mengikuti urutan baca dari atas. */
+form, fieldset {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+
+form { justify-items: stretch; }
+form button { justify-self: start; }
+
+fieldset, #formEstimator, #formLacak, #formLogin {
+  padding: clamp(1rem, 3vw, 1.75rem);
+  border: var(--garis);
+  border-radius: var(--radius);
+  background: var(--putih);
+}
+
+#formEstimator, #formLacak, #formLogin { max-width: 39rem; }
+#formLacak { margin-top: 1rem; }
+legend { padding-inline: .4rem; }
+label { display: block; margin-bottom: .3rem; font-weight: 700; }
+
+/* Kontrol teks memakai seluruh lebar kolom. */
+input:not([type="checkbox"]), select, textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: .65rem .8rem;
+  border: var(--garis);
+  border-radius: 10px;
+  background: var(--krem-tua);
+  color: var(--tinta);
+}
+
+textarea { resize: vertical; }
+input[type="checkbox"] { width: 1.25rem; height: 1.25rem; accent-color: var(--teal); }
+
+input:focus, select:focus, textarea:focus {
+  outline: 3px solid var(--jingga);
+  outline-offset: 2px;
+}
+
+/* Kesalahan muncul tepat di bawah kolom terkait. */
+input.error, select.error, textarea.error { border-color: var(--jingga-tua); }
+.pesan-error { display: block; color: var(--jingga-tua); font-size: .875rem; }
+.pesan-error:empty { display: none; }
+
+/* Rincian pelanggan dan biaya menggunakan pasangan label dan nilai. */
+#ringkasanBiaya dl, #hasilLacak dl, #mdInfo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: .65rem;
+  margin-block: 1rem;
+}
+
+#ringkasanBiaya dd { text-align: right; font-weight: 700; }
+#mdInfo dt { font-weight: 700; }
+
+/* Label total dan nominal masing-masing menempati satu baris penuh. */
+#ringkasanBiaya dt:last-of-type,
+#ringkasanBiaya dd:last-of-type {
+  grid-column: 1 / -1;
+}
+
+#ringkasanBiaya dl > dt:last-of-type {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+#ringkasanBiaya dl > dd:last-of-type {
+  padding-top: .15rem;
+  text-align: right;
+}
+
+#rbTotal {
+  white-space: nowrap;
+  color: var(--teal);
+  font: 700 clamp(1.45rem, 2.8vw, 2.25rem)/1.15 var(--judul);
+}
+
+.kartu-statistik span {
+  color: var(--teal);
+  font: 700 clamp(1.75rem, 4vw, 2.75rem)/1.15 var(--judul);
+}
+
+#hasilEstimator:not(:empty), #hasilLacak:not(:empty), #sukses {
+  margin-top: 1.5rem;
+}
+
+/* Warna badge mengikuti atribut data-status. */
+.badge {
+  display: inline-block;
+  padding: .2rem .55rem;
+  border: 1px solid var(--teal);
+  border-radius: 6px;
+  background: var(--krem-tua);
+  color: var(--teal);
+  font-weight: 700;
+}
+
+.badge[data-status="Dicuci"] {
+  background: color-mix(in srgb, var(--teal) 15%, var(--krem));
+}
+
+.badge[data-status="Dikeringkan"] {
+  background: color-mix(in srgb, var(--teal) 25%, var(--krem));
+}
+
+.badge[data-status="Disetrika"] {
+  background: color-mix(in srgb, var(--jingga) 20%, var(--krem));
+  color: var(--cokelat);
+}
+
+.badge[data-status="Siap Diambil"] {
+  background: var(--jingga);
+  color: var(--putih);
+  font-size: 1.25rem;
+}
+
+.badge[data-status="Selesai"] {
+  background: var(--teal);
+  color: var(--krem);
+}
+
+/* Garis dan titik menunjukkan urutan tahap laundry. */
+.timeline { list-style: none; padding: 0; margin-top: 1rem; }
+.timeline li { position: relative; padding: 0 0 1.2rem 1.6rem; }
+
+.timeline li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: .38rem;
+  top: .75rem;
+  bottom: -.75rem;
+  border-left: 2px solid var(--teal);
+}
+
+.timeline li::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: .45rem;
+  left: 0;
+  width: .9rem;
+  height: .9rem;
+  border: var(--garis);
+  border-radius: 50%;
+  background: var(--krem);
+}
+
+.timeline li:last-child::before { background: var(--jingga); }
+
+/* Kartu pendapatan diberi latar pembeda. */
+.statistik { margin-block: 1.5rem; }
+.kartu-statistik h3 { margin-bottom: .65rem; }
+.kartu-statistik:last-child { background: var(--krem-tua); }
+.toolbar > div { flex: 1 1 13rem; }
+
+/* Tabel dapat digeser di dalam pembungkus pada layar kecil. */
+.gulir-tabel {
+  max-width: 100%;
+  overflow-x: auto;
+  border: var(--garis);
+  border-radius: var(--radius);
+}
+
+#tabelPesanan {
+  width: 100%;
+  min-width: 44rem;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+/* Kode, waktu, berat, total, dan status tetap satu baris. */
+#tabelPesanan :is(th, td):is(:nth-child(1), :nth-child(2), :nth-child(5), :nth-child(6)),
+#tabelPesanan .badge {
+  white-space: nowrap;
+}
+
+/* Nama pelanggan dan layanan dapat membungkus di kolomnya. */
+#tabelPesanan :is(th, td):is(:nth-child(3), :nth-child(4)) {
+  min-width: 140px;
+  white-space: normal;
+}
+
+/* Kedua tombol tetap berdampingan saat tabel digeser. */
+#bodyPesanan tr[data-status] > td:last-child {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 8px;
+}
+
+#bodyPesanan button {
+  flex: none;
+  white-space: nowrap;
+}
+
+caption { padding: .75rem; text-align: left; font-weight: 700; }
+th, td { padding: .7rem .9rem; border-bottom: 1px solid var(--krem-tua); }
+thead { background: var(--teal); color: var(--krem); }
+tbody tr:nth-child(odd) { background: var(--krem); }
+tbody tr:nth-child(even) { background: var(--putih); }
+
+/* Modal dapat digulir jika isi dialog melebihi tinggi layar. */
+#modalDetail {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  padding: 1rem;
+  overflow-y: auto;
+  background: rgb(31 77 74 / 70%);
+}
+
+.kotak-modal {
+  width: min(100%, 480px);
+  margin: auto;
+  padding: clamp(1rem, 4vw, 2rem);
+  border: var(--garis);
+  border-radius: var(--radius);
+  background: var(--krem);
+  box-shadow: var(--bayangan);
+}
+
+.kotak-modal h3 { margin-bottom: 1rem; }
+
+/* ==========================================================
+   4. PENYESUAIAN DAN MEDIA QUERY
+   ========================================================== */
+/* Tagline navbar memakai jingga yang lebih terang di atas teal. */
+:root {
+  --jingga-terang: #FF8F66;
+}
+
+.logo span {
+  color: var(--jingga-terang);
+  font-weight: 700;
+}
+
+/* Kedua sel berbagi satu garis penuh, termasuk pada baris diskon. */
+#ringkasanBiaya dl {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0;
+}
+
+#ringkasanBiaya dt,
+#ringkasanBiaya dd {
+  padding-block: .65rem;
+  border-bottom: 1px solid var(--krem-tua);
+}
+
+#ringkasanBiaya dt {
+  padding-right: .5rem;
+}
+
+#ringkasanBiaya dd {
+  text-align: right;
+}
+
+#ringkasanBiaya dt:last-of-type,
+#ringkasanBiaya dd:last-of-type {
+  border-top: 0;
+  border-bottom: 0;
+  padding-top: .75rem;
+}
+
+/* Posisi visual checkbox di kiri meski label lebih dahulu di HTML. */
+#formPesan div:has(> #antarJemput),
+#formEstimator div:has(> #estAntar) {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: .3rem .65rem;
+}
+
+#antarJemput,
+#estAntar {
+  grid-column: 1;
+  grid-row: 1;
+  margin: 0;
+}
+
+label[for="antarJemput"],
+label[for="estAntar"] {
+  grid-column: 2;
+  grid-row: 1;
+  margin: 0;
+  cursor: pointer;
+}
+
+#antarJemput + .pesan-error,
+#estAntar + .pesan-error {
+  grid-column: 1 / -1;
+}
+
+/* Nilai estimator mudah dibandingkan dari atas ke bawah. */
+#hasilEstimator dl {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: .35rem 1rem;
+  max-width: 36rem;
+  margin-top: .75rem;
+}
+
+#hasilEstimator dd {
+  text-align: right;
+}
+
+#hasilEstimator dd:last-child {
+  font-weight: 700;
+}
+
+/* Warna titik mengikuti status sebenarnya, termasuk jika masih di awal. */
+.timeline li.menunggu::before {
+  background: var(--krem);
+}
+
+.timeline li.selesai::before {
+  background: var(--teal);
+}
+
+.timeline li.sekarang::before {
+  background: var(--jingga);
+}
+
+.timeline time {
+  display: block;
+  font-size: .875rem;
+}
+
+/* Mulai 600px, menu terlihat dan kartu memakai dua kolom. */
+@media (min-width: 600px) {
+  .menu-toggle { display: none; }
+  .bilah-nav nav { display: block; width: auto; }
+
+  nav ul {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: clamp(.7rem, 2vw, 1.75rem);
+  }
+
+  #daftarLayanan,
+  .statistik {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .kartu-statistik:last-child { grid-column: 1 / -1; }
+}
+
+/* Mulai 900px, hero dan pemesanan memiliki kolom kanan tersendiri. */
+@media (min-width: 900px) {
+  #hero {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  }
+
+  #daftarLayanan {
+    grid-template-columns: minmax(0, 1.12fr) repeat(2, minmax(0, 1fr));
+  }
+
+  #daftarLayanan > :nth-child(3n + 2) { margin-top: 1.5rem; }
+  #daftarLayanan > :nth-child(3n) { margin-top: .6rem; }
+
+  .panel-pemesanan {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  }
+
+  #ringkasanBiaya { position: sticky; top: 1.5rem; }
+  .statistik { grid-template-columns: 1fr 1fr 1.3fr; }
+  .kartu-statistik:last-child { grid-column: auto; }
+
+  /* Nomor dan penghubung mengikuti arah empat kolom. */
+  #cara-kerja ol {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  #cara-kerja li { padding: 3.5rem 1.25rem 0 0; }
+
+  #cara-kerja li:not(:last-child)::after {
+    top: 1.3rem;
+    right: .7rem;
+    bottom: auto;
+    left: 3.6rem;
+    border-left: 0;
+    border-top: 2px dashed var(--teal);
+  }
+}
+
+/* Hormati preferensi pengurangan gerak, termasuk pergeseran stiker. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  button, .tombol, #daftarLayanan > *, .kartu-statistik {
+    transform: none !important;
+  }
+}

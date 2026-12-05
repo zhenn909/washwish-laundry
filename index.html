@@ -5,18 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Beranda | WashWish U Were Here!</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&amp;family=DM+Sans:wght@400;500;700&amp;display=swap">
-  <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/layout.css">
-  <link rel="stylesheet" href="css/components.css">
-  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
   <script defer src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-  <script defer src="js/data.js"></script>
-  <script defer src="js/storage.js"></script>
-  <script defer src="js/ui.js"></script>
-  <script defer src="js/jquery-fitur.js"></script>
-  <script defer src="js/main.js"></script>
+  <script defer src="script.js"></script>
 </head>
-<body>
+<body data-halaman="beranda">
   <header>
     <div class="bilah-nav">
       <a class="logo" href="index.html">WashWish <span>U Were Here!</span></a>
@@ -52,7 +46,7 @@
 
     <section id="layanan">
       <h2>Layanan laundry kiloan</h2>
-      <!-- Kartu diisi dari katalog oleh main.js. -->
+      <!-- Kartu diisi dari katalog oleh initBeranda(). -->
       <div id="daftarLayanan"></div>
     </section>
 
@@ -86,26 +80,6 @@
         <button type="submit">Hitung biaya</button>
       </form>
       <div id="hasilEstimator" aria-live="polite"></div>
-    </section>
-
-    <section id="faq">
-      <h2>Pertanyaan yang sering diajukan</h2>
-      <div class="faq-item">
-        <button type="button" class="faq-tanya" aria-expanded="false" aria-controls="jawabPesan">Bagaimana cara memesan laundry?</button>
-        <div class="faq-jawab" id="jawabPesan">Buka halaman Pesan Laundry, pilih layanan, isi data pesanan, lalu kirim formulir.</div>
-      </div>
-      <div class="faq-item">
-        <button type="button" class="faq-tanya" aria-expanded="false" aria-controls="jawabBerat">Bagaimana jika saya belum tahu berat cucian?</button>
-        <div class="faq-jawab" id="jawabBerat">Masukkan perkiraan berat untuk melihat estimasi biaya. Berat cucian akan diperbarui setelah ditimbang.</div>
-      </div>
-      <div class="faq-item">
-        <button type="button" class="faq-tanya" aria-expanded="false" aria-controls="jawabJemput">Bagaimana cara meminta penjemputan?</button>
-        <div class="faq-jawab" id="jawabJemput">Centang pilihan antar-jemput pada formulir pesanan, lalu isi alamat, tanggal, dan jadwal penjemputan.</div>
-      </div>
-      <div class="faq-item">
-        <button type="button" class="faq-tanya" aria-expanded="false" aria-controls="jawabStatus">Di mana saya bisa melihat status cucian?</button>
-        <div class="faq-jawab" id="jawabStatus">Buka halaman Lacak Pesanan dan masukkan kode yang muncul setelah pesanan berhasil dibuat.</div>
-      </div>
     </section>
   </main>
 
