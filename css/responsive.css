@@ -1,0 +1,170 @@
+/* Tagline navbar memakai jingga yang lebih terang di atas teal. */
+:root {
+  --jingga-terang: #FF8F66;
+}
+
+.logo span {
+  color: var(--jingga-terang);
+  font-weight: 700;
+}
+
+/* Kedua sel berbagi satu garis penuh, termasuk pada baris diskon. */
+#ringkasanBiaya dl {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0;
+}
+
+#ringkasanBiaya dt,
+#ringkasanBiaya dd {
+  padding-block: .65rem;
+  border-bottom: 1px solid var(--krem-tua);
+}
+
+#ringkasanBiaya dt {
+  padding-right: .5rem;
+}
+
+#ringkasanBiaya dd {
+  text-align: right;
+}
+
+#ringkasanBiaya dt:last-of-type,
+#ringkasanBiaya dd:last-of-type {
+  border-top: 0;
+  border-bottom: 0;
+  padding-top: .75rem;
+}
+
+/* Posisi visual checkbox di kiri meski label lebih dahulu di HTML. */
+#formPesan div:has(> #antarJemput),
+#formEstimator div:has(> #estAntar) {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: .3rem .65rem;
+}
+
+#antarJemput,
+#estAntar {
+  grid-column: 1;
+  grid-row: 1;
+  margin: 0;
+}
+
+label[for="antarJemput"],
+label[for="estAntar"] {
+  grid-column: 2;
+  grid-row: 1;
+  margin: 0;
+  cursor: pointer;
+}
+
+#antarJemput + .pesan-error,
+#estAntar + .pesan-error {
+  grid-column: 1 / -1;
+}
+
+/* Nilai estimator mudah dibandingkan dari atas ke bawah. */
+#hasilEstimator dl {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: .35rem 1rem;
+  max-width: 36rem;
+  margin-top: .75rem;
+}
+
+#hasilEstimator dd {
+  text-align: right;
+}
+
+#hasilEstimator dd:last-child {
+  font-weight: 700;
+}
+
+/* Warna titik mengikuti status sebenarnya, termasuk jika masih di awal. */
+.timeline li.menunggu::before {
+  background: var(--krem);
+}
+
+.timeline li.selesai::before {
+  background: var(--teal);
+}
+
+.timeline li.sekarang::before {
+  background: var(--jingga);
+}
+
+.timeline time {
+  display: block;
+  font-size: .875rem;
+}
+
+/* Mulai 600px, menu terlihat dan kartu memakai dua kolom. */
+@media (min-width: 600px) {
+  .menu-toggle { display: none; }
+  .bilah-nav nav { display: block; width: auto; }
+
+  nav ul {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: clamp(.7rem, 2vw, 1.75rem);
+  }
+
+  #daftarLayanan,
+  .statistik {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .kartu-statistik:last-child { grid-column: 1 / -1; }
+}
+
+/* Mulai 900px, hero dan pemesanan memiliki kolom kanan tersendiri. */
+@media (min-width: 900px) {
+  #hero {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  }
+
+  #daftarLayanan {
+    grid-template-columns: minmax(0, 1.12fr) repeat(2, minmax(0, 1fr));
+  }
+
+  #daftarLayanan > :nth-child(3n + 2) { margin-top: 1.5rem; }
+  #daftarLayanan > :nth-child(3n) { margin-top: .6rem; }
+
+  .panel-pemesanan {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  }
+
+  #ringkasanBiaya { position: sticky; top: 1.5rem; }
+  .statistik { grid-template-columns: 1fr 1fr 1.3fr; }
+  .kartu-statistik:last-child { grid-column: auto; }
+
+  /* Nomor dan penghubung mengikuti arah empat kolom. */
+  #cara-kerja ol {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  #cara-kerja li { padding: 3.5rem 1.25rem 0 0; }
+
+  #cara-kerja li:not(:last-child)::after {
+    top: 1.3rem;
+    right: .7rem;
+    bottom: auto;
+    left: 3.6rem;
+    border-left: 0;
+    border-top: 2px dashed var(--teal);
+  }
+}
+
+/* Hormati preferensi pengurangan gerak, termasuk pergeseran stiker. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  button, .tombol, #daftarLayanan > *, .kartu-statistik {
+    transform: none !important;
+  }
+}

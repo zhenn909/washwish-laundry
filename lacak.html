@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lacak Pesanan | WashWish U Were Here!</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&amp;family=DM+Sans:wght@400;500;700&amp;display=swap">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script defer src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script defer src="js/data.js"></script>
+  <script defer src="js/storage.js"></script>
+  <script defer src="js/ui.js"></script>
+  <script defer src="js/jquery-fitur.js"></script>
+  <script defer src="js/lacak.js"></script>
+</head>
+<body>
+  <header>
+    <div class="bilah-nav">
+      <a class="logo" href="index.html">WashWish <span>U Were Here!</span></a>
+      <button type="button" class="menu-toggle" aria-controls="menuUtama" aria-expanded="false">
+        <span aria-hidden="true">☰</span> Menu
+      </button>
+      <nav id="menuUtama" aria-label="Navigasi utama">
+        <ul>
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="pesan.html">Pesan Laundry</a></li>
+          <li><a href="lacak.html" class="aktif" aria-current="page">Lacak Pesanan</a></li>
+          <li><a href="admin.html">Admin</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1>Lacak pesanan</h1>
+    <p>Masukkan kode yang kamu terima setelah memesan laundry.</p>
+    <form id="formLacak" novalidate>
+      <div>
+        <label for="kodeOrder">Kode pesanan</label>
+        <input type="text" id="kodeOrder" name="kodeOrder" aria-describedby="errorKode" required>
+        <small class="pesan-error" id="errorKode"></small>
+      </div>
+      <button type="submit">Cari pesanan</button>
+    </form>
+
+    <div id="hasilLacak" aria-live="polite"></div>
+
+    <!-- Templat diisi sebelum transisi hasil dijalankan. -->
+    <template id="tplHasil">
+      <article>
+        <h2>Pesanan <span data-field="kode"></span></h2>
+        <dl>
+          <dt>Nama pelanggan</dt>
+          <dd data-field="nama"></dd>
+          <dt>Layanan</dt>
+          <dd data-field="layanan"></dd>
+          <dt>Berat</dt>
+          <dd><span data-field="berat"></span> kg</dd>
+          <dt>Total biaya</dt>
+          <dd data-field="total"></dd>
+          <dt>Status terkini</dt>
+          <dd><span class="badge status" data-field="status" data-status=""></span></dd>
+        </dl>
+        <h3>Riwayat pesanan</h3>
+        <ol class="timeline"></ol>
+      </article>
+    </template>
+  </main>
+
+  <footer>
+    <p>WashWish U Were Here! &mdash; Laundry kiloan</p>
+  </footer>
+</body>
+</html>

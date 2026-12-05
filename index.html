@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Beranda | WashWish U Were Here!</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&amp;family=DM+Sans:wght@400;500;700&amp;display=swap">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script defer src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script defer src="js/data.js"></script>
+  <script defer src="js/storage.js"></script>
+  <script defer src="js/ui.js"></script>
+  <script defer src="js/jquery-fitur.js"></script>
+  <script defer src="js/main.js"></script>
+</head>
+<body>
+  <header>
+    <div class="bilah-nav">
+      <a class="logo" href="index.html">WashWish <span>U Were Here!</span></a>
+      <button type="button" class="menu-toggle" aria-controls="menuUtama" aria-expanded="false">
+        <span aria-hidden="true">☰</span> Menu
+      </button>
+      <nav id="menuUtama" aria-label="Navigasi utama">
+        <ul>
+          <li><a href="index.html" class="aktif" aria-current="page">Beranda</a></li>
+          <li><a href="pesan.html">Pesan Laundry</a></li>
+          <li><a href="lacak.html">Lacak Pesanan</a></li>
+          <li><a href="admin.html">Admin</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="hero">
+      <div>
+        <h1>WashWish</h1>
+        <p class="tagline">U Were Here!</p>
+        <p>Pesan laundry kiloan dan pantau cucianmu dari penjemputan sampai selesai.</p>
+        <div class="aksi-hero">
+          <a class="tombol" href="pesan.html">Pesan Sekarang</a>
+          <a class="tombol sekunder" href="lacak.html">Lacak Pesanan</a>
+        </div>
+      </div>
+      <div class="bingkai-hero">
+        <img src="img/hero.jpg" alt="Tumpukan pakaian bersih yang sudah disetrika dan dilipat">
+      </div>
+    </section>
+
+    <section id="layanan">
+      <h2>Layanan laundry kiloan</h2>
+      <!-- Kartu diisi dari katalog oleh main.js. -->
+      <div id="daftarLayanan"></div>
+    </section>
+
+    <section id="cara-kerja">
+      <h2>Cara kerja WashWish</h2>
+      <ol>
+        <li><strong>Pesan.</strong> Pilih layanan dan isi formulir pemesanan.</li>
+        <li><strong>Kami jemput &amp; timbang.</strong> Jika memilih antar-jemput, tunggu petugas di alamat pesanan. Cucian ditimbang saat diterima.</li>
+        <li><strong>Dicuci &amp; disetrika.</strong> Tim WashWish merawat pakaian sesuai layanan pilihanmu.</li>
+        <li><strong>Diantar/diambil.</strong> Terima pakaian di alamat pesanan atau ambil sendiri di laundry.</li>
+      </ol>
+    </section>
+
+    <section id="estimator">
+      <h2>Perkirakan biaya laundry</h2>
+      <form id="formEstimator">
+        <div>
+          <label for="estLayanan">Layanan</label>
+          <select id="estLayanan" name="layanan" required>
+            <option value="">Pilih layanan</option>
+          </select>
+        </div>
+        <div>
+          <label for="estBerat">Perkiraan berat (kg)</label>
+          <input type="number" id="estBerat" name="berat" min="2" max="50" step="0.1" required>
+        </div>
+        <div>
+          <label for="estAntar">Sertakan antar-jemput</label>
+          <input type="checkbox" id="estAntar" name="antarJemput">
+        </div>
+        <button type="submit">Hitung biaya</button>
+      </form>
+      <div id="hasilEstimator" aria-live="polite"></div>
+    </section>
+
+    <section id="faq">
+      <h2>Pertanyaan yang sering diajukan</h2>
+      <div class="faq-item">
+        <button type="button" class="faq-tanya" aria-expanded="false" aria-controls="jawabPesan">Bagaimana cara memesan laundry?</button>
+        <div class="faq-jawab" id="jawabPesan">Buka halaman Pesan Laundry, pilih layanan, isi data pesanan, lalu kirim formulir.</div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-tanya" aria-expanded="false" aria-controls="jawabBerat">Bagaimana jika saya belum tahu berat cucian?</button>
+        <div class="faq-jawab" id="jawabBerat">Masukkan perkiraan berat untuk melihat estimasi biaya. Berat cucian akan diperbarui setelah ditimbang.</div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-tanya" aria-expanded="false" aria-controls="jawabJemput">Bagaimana cara meminta penjemputan?</button>
+        <div class="faq-jawab" id="jawabJemput">Centang pilihan antar-jemput pada formulir pesanan, lalu isi alamat, tanggal, dan jadwal penjemputan.</div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-tanya" aria-expanded="false" aria-controls="jawabStatus">Di mana saya bisa melihat status cucian?</button>
+        <div class="faq-jawab" id="jawabStatus">Buka halaman Lacak Pesanan dan masukkan kode yang muncul setelah pesanan berhasil dibuat.</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>WashWish U Were Here! &mdash; Laundry kiloan</p>
+  </footer>
+</body>
+</html>

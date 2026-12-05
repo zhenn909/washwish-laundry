@@ -1,0 +1,291 @@
+/* Tombol utama dan tombol navigasi. */
+button, .tombol {
+  display: inline-block;
+  max-width: 100%;
+  min-height: 44px;
+  padding: .65rem 1rem;
+  border: var(--garis);
+  border-radius: var(--radius);
+  background: var(--jingga);
+  color: var(--tinta);
+  box-shadow: var(--bayangan);
+  font-weight: 700;
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+.sekunder, #btnKeluar, #btnTutupModal {
+  background: var(--teal);
+  color: var(--krem);
+}
+
+.menu-toggle {
+  border-color: var(--krem);
+  background: var(--teal);
+  color: var(--krem);
+}
+
+/* Kartu, panel ringkasan, dan hasil pelacakan. */
+#daftarLayanan > *, .kartu-statistik, #ringkasanBiaya, #hasilLacak article {
+  padding: clamp(1rem, 3vw, 1.65rem);
+  border: var(--garis);
+  border-radius: var(--radius);
+  background: var(--krem);
+  box-shadow: var(--bayangan);
+}
+
+#daftarLayanan > * {
+  display: grid;
+  gap: .75rem;
+  justify-items: start;
+}
+
+#daftarLayanan img {
+  aspect-ratio: 4 / 3;
+  border-radius: 8px;
+}
+
+#daftarLayanan .harga {
+  color: var(--jingga);
+  -webkit-text-stroke: .6px var(--cokelat);
+  font: 700 clamp(2rem, 4vw, 3rem)/1.1 var(--judul);
+}
+
+#daftarLayanan .durasi { font-size: .9rem; }
+
+/* Kartu merespons mouse dan fokus keyboard pada tautan di dalamnya. */
+button:hover, .tombol:hover, #daftarLayanan > :hover,
+#daftarLayanan > :focus-within, .kartu-statistik:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--teal);
+}
+
+button:active, .tombol:active, #daftarLayanan > :active, .kartu-statistik:active {
+  transform: translate(0, 0);
+  box-shadow: 2px 2px 0 var(--teal);
+}
+
+/* Kolom formulir mengikuti urutan baca dari atas. */
+form, fieldset {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+
+form { justify-items: stretch; }
+form button { justify-self: start; }
+
+fieldset, #formEstimator, #formLacak, #formLogin {
+  padding: clamp(1rem, 3vw, 1.75rem);
+  border: var(--garis);
+  border-radius: var(--radius);
+  background: var(--putih);
+}
+
+#formEstimator, #formLacak, #formLogin { max-width: 39rem; }
+#formLacak { margin-top: 1rem; }
+legend { padding-inline: .4rem; }
+label { display: block; margin-bottom: .3rem; font-weight: 700; }
+
+/* Kontrol teks memakai seluruh lebar kolom. */
+input:not([type="checkbox"]), select, textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: .65rem .8rem;
+  border: var(--garis);
+  border-radius: 10px;
+  background: var(--krem-tua);
+  color: var(--tinta);
+}
+
+textarea { resize: vertical; }
+input[type="checkbox"] { width: 1.25rem; height: 1.25rem; accent-color: var(--teal); }
+
+input:focus, select:focus, textarea:focus {
+  outline: 3px solid var(--jingga);
+  outline-offset: 2px;
+}
+
+/* Kesalahan muncul tepat di bawah kolom terkait. */
+input.error, select.error, textarea.error { border-color: var(--jingga-tua); }
+.pesan-error { display: block; color: var(--jingga-tua); font-size: .875rem; }
+.pesan-error:empty { display: none; }
+
+/* Rincian pelanggan dan biaya menggunakan pasangan label dan nilai. */
+#ringkasanBiaya dl, #hasilLacak dl, #mdInfo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: .65rem;
+  margin-block: 1rem;
+}
+
+#ringkasanBiaya dd { text-align: right; font-weight: 700; }
+#mdInfo dt { font-weight: 700; }
+
+/* Label total dan nominal masing-masing menempati satu baris penuh. */
+#ringkasanBiaya dt:last-of-type,
+#ringkasanBiaya dd:last-of-type {
+  grid-column: 1 / -1;
+}
+
+#ringkasanBiaya dl > dt:last-of-type {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+#ringkasanBiaya dl > dd:last-of-type {
+  padding-top: .15rem;
+  text-align: right;
+}
+
+#rbTotal {
+  white-space: nowrap;
+  color: var(--teal);
+  font: 700 clamp(1.45rem, 2.8vw, 2.25rem)/1.15 var(--judul);
+}
+
+.kartu-statistik span {
+  color: var(--teal);
+  font: 700 clamp(1.75rem, 4vw, 2.75rem)/1.15 var(--judul);
+}
+
+#hasilEstimator:not(:empty), #hasilLacak:not(:empty), #sukses {
+  margin-top: 1.5rem;
+}
+
+/* Warna badge mengikuti atribut data-status. */
+.badge {
+  display: inline-block;
+  padding: .2rem .55rem;
+  border: 1px solid var(--teal);
+  border-radius: 6px;
+  background: var(--krem-tua);
+  color: var(--teal);
+  font-weight: 700;
+}
+
+.badge[data-status="Dicuci"] {
+  background: color-mix(in srgb, var(--teal) 15%, var(--krem));
+}
+
+.badge[data-status="Dikeringkan"] {
+  background: color-mix(in srgb, var(--teal) 25%, var(--krem));
+}
+
+.badge[data-status="Disetrika"] {
+  background: color-mix(in srgb, var(--jingga) 20%, var(--krem));
+  color: var(--cokelat);
+}
+
+.badge[data-status="Siap Diambil"] {
+  background: var(--jingga);
+  color: var(--putih);
+  font-size: 1.25rem;
+}
+
+.badge[data-status="Selesai"] {
+  background: var(--teal);
+  color: var(--krem);
+}
+
+/* Garis dan titik menunjukkan urutan tahap laundry. */
+.timeline { list-style: none; padding: 0; margin-top: 1rem; }
+.timeline li { position: relative; padding: 0 0 1.2rem 1.6rem; }
+
+.timeline li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: .38rem;
+  top: .75rem;
+  bottom: -.75rem;
+  border-left: 2px solid var(--teal);
+}
+
+.timeline li::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: .45rem;
+  left: 0;
+  width: .9rem;
+  height: .9rem;
+  border: var(--garis);
+  border-radius: 50%;
+  background: var(--krem);
+}
+
+.timeline li:last-child::before { background: var(--jingga); }
+
+/* Class buka mengubah ikon. Animasi jQuery mengatur visibilitas jawaban. */
+.faq-item { border-bottom: var(--garis); }
+
+.faq-tanya, .faq-tanya:hover, .faq-tanya:active {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  padding: 1rem .25rem;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--teal);
+  text-align: left;
+  box-shadow: none;
+  transform: none;
+}
+
+.faq-tanya::after { content: "+"; color: var(--jingga-tua); font-size: 1.6rem; }
+.faq-item.buka .faq-tanya::after { content: "−"; }
+.faq-jawab { display: none; padding: 0 .25rem 1rem; }
+
+/* Kartu pendapatan diberi latar pembeda. */
+.statistik { margin-block: 1.5rem; }
+.kartu-statistik h3 { margin-bottom: .65rem; }
+.kartu-statistik:last-child { background: var(--krem-tua); }
+.toolbar > div { flex: 1 1 13rem; }
+
+/* Tabel dapat digeser di dalam pembungkus pada layar kecil. */
+.gulir-tabel {
+  max-width: 100%;
+  overflow-x: auto;
+  border: var(--garis);
+  border-radius: var(--radius);
+}
+
+#tabelPesanan {
+  width: 100%;
+  min-width: 44rem;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+caption { padding: .75rem; text-align: left; font-weight: 700; }
+th, td { padding: .7rem .9rem; border-bottom: 1px solid var(--krem-tua); }
+thead { background: var(--teal); color: var(--krem); }
+tbody tr:nth-child(odd) { background: var(--krem); }
+tbody tr:nth-child(even) { background: var(--putih); }
+
+/* Modal dapat digulir jika isi dialog melebihi tinggi layar. */
+#modalDetail {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  padding: 1rem;
+  overflow-y: auto;
+  background: rgb(31 77 74 / 70%);
+}
+
+.kotak-modal {
+  width: min(100%, 480px);
+  margin: auto;
+  padding: clamp(1rem, 4vw, 2rem);
+  border: var(--garis);
+  border-radius: var(--radius);
+  background: var(--krem);
+  box-shadow: var(--bayangan);
+}
+
+.kotak-modal h3 { margin-bottom: 1rem; }

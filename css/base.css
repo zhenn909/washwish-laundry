@@ -1,0 +1,78 @@
+/* Palet utama dan nilai yang dipakai bersama di empat halaman. */
+:root {
+  --krem: #F6F1E7;
+  --teal: #1F4D4A;
+  --jingga: #F26B38;
+  --tinta: #1B2B2A;
+  --krem-tua: #EAE2D0;
+  --putih: #FFFDF8;
+  --jingga-tua: #963B16;
+  --cokelat: #552B1C;
+  --judul: "Bricolage Grotesque", system-ui, sans-serif;
+  --isi: "DM Sans", system-ui, sans-serif;
+  --radius: 12px;
+  --garis: 2px solid var(--teal);
+  --bayangan: 4px 4px 0 var(--teal);
+  --lebar: 72rem;
+  --tepi: clamp(1rem, 4vw, 3rem);
+  --jarak-bagian: clamp(2.75rem, 7vw, 6rem);
+}
+
+/* Padding dan border termasuk dalam ukuran elemen. */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+/* Halaman pendek tetap menempatkan footer di bawah. */
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--krem);
+  color: var(--tinta);
+  font: 400 clamp(1rem, .96rem + .2vw, 1.125rem)/1.6 var(--isi);
+  overflow-wrap: anywhere;
+}
+
+/* Jarak antarbagian diatur di layout.css. */
+h1, h2, h3, p, ul, ol, dl, dd, figure, fieldset {
+  margin: 0;
+}
+
+/* Judul memakai ukuran lentur dan jarak baris rapat. */
+h1, h2, h3, legend {
+  color: var(--teal);
+  font-family: var(--judul);
+  font-weight: 700;
+  line-height: 1.12;
+}
+
+h1 { font-size: clamp(2.4rem, 6vw, 4.75rem); }
+h2 { font-size: clamp(1.8rem, 4vw, 3rem); }
+h3, legend { font-size: clamp(1.25rem, 2vw, 1.6rem); }
+
+/* Gambar yang belum tersedia tetap memiliki ruang. */
+img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: var(--krem-tua);
+  color: var(--teal);
+}
+
+/* Kontrol mewarisi huruf halaman. */
+button, input, select, textarea { font: inherit; }
+button { cursor: pointer; }
+a { color: var(--teal); text-underline-offset: .2em; }
+
+/* Cincin fokus berlaku juga pada tautan dan area tabel. */
+:focus-visible {
+  outline: 3px solid var(--jingga);
+  outline-offset: 3px;
+}
+
+/* Atribut HTML ini tetap menang terhadap aturan grid dan flex. */
+[hidden] { display: none !important; }

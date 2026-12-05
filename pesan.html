@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pesan Laundry | WashWish U Were Here!</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&amp;family=DM+Sans:wght@400;500;700&amp;display=swap">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/storage.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/pesan.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="bilah-nav">
+      <a class="logo" href="index.html">WashWish <span>U Were Here!</span></a>
+      <button type="button" class="menu-toggle" aria-controls="menuUtama" aria-expanded="false">
+        <span aria-hidden="true">☰</span> Menu
+      </button>
+      <nav id="menuUtama" aria-label="Navigasi utama">
+        <ul>
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="pesan.html" class="aktif" aria-current="page">Pesan Laundry</a></li>
+          <li><a href="lacak.html">Lacak Pesanan</a></li>
+          <li><a href="admin.html">Admin</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1>Pesan laundry</h1>
+    <div class="panel-pemesanan">
+      <!-- Pesan kesalahan terhubung ke kolom melalui aria-describedby. -->
+      <form id="formPesan" method="post" novalidate>
+        <fieldset>
+          <legend>Data pelanggan</legend>
+          <div>
+            <label for="nama">Nama pelanggan</label>
+            <input type="text" id="nama" name="nama" autocomplete="name"
+                   aria-describedby="errorNama" required>
+            <small class="pesan-error" id="errorNama"></small>
+          </div>
+          <div>
+            <label for="hp">Nomor HP</label>
+            <input type="tel" id="hp" name="hp" autocomplete="tel"
+                   aria-describedby="errorHp" required>
+            <small class="pesan-error" id="errorHp"></small>
+          </div>
+          <div>
+            <label for="alamat">Alamat penjemputan (untuk antar-jemput)</label>
+            <textarea id="alamat" name="alamat" rows="3" autocomplete="street-address"
+                      aria-describedby="errorAlamat"></textarea>
+            <small class="pesan-error" id="errorAlamat"></small>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Rincian pesanan</legend>
+          <div>
+            <label for="layanan">Layanan</label>
+            <select id="layanan" name="layanan" aria-describedby="errorLayanan" required>
+              <option value="">Pilih layanan</option>
+            </select>
+            <small class="pesan-error" id="errorLayanan"></small>
+          </div>
+          <div>
+            <label for="estimasiBerat">Perkiraan berat (kg)</label>
+            <input type="number" id="estimasiBerat" name="estimasiBerat"
+                   min="1" step="0.1" aria-describedby="errorBerat" required>
+            <small class="pesan-error" id="errorBerat"></small>
+          </div>
+          <div>
+            <label for="antarJemput">Saya ingin menggunakan antar-jemput</label>
+            <input type="checkbox" id="antarJemput" name="antarJemput"
+                   aria-describedby="errorAntar">
+            <small class="pesan-error" id="errorAntar"></small>
+          </div>
+          <div>
+            <label for="tanggal">Tanggal penyerahan atau penjemputan</label>
+            <input type="date" id="tanggal" name="tanggal"
+                   aria-describedby="errorTanggal" required>
+            <small class="pesan-error" id="errorTanggal"></small>
+          </div>
+          <div>
+            <label for="jadwal">Jadwal</label>
+            <select id="jadwal" name="jadwal" aria-describedby="errorJadwal" required>
+              <option value="">Pilih jadwal</option>
+              <option value="Pagi">Pagi (08.00–11.00)</option>
+              <option value="Siang">Siang (12.00–15.00)</option>
+              <option value="Sore">Sore (16.00–19.00)</option>
+            </select>
+            <small class="pesan-error" id="errorJadwal"></small>
+          </div>
+          <div>
+            <label for="catatan">Catatan tambahan (opsional)</label>
+            <textarea id="catatan" name="catatan" rows="3"
+                      aria-describedby="errorCatatan"></textarea>
+            <small class="pesan-error" id="errorCatatan"></small>
+          </div>
+        </fieldset>
+        <button type="submit">Kirim pesanan</button>
+      </form>
+
+      <aside id="ringkasanBiaya">
+        <h2>Ringkasan biaya</h2>
+        <dl>
+          <dt>Tarif per kg</dt>
+          <dd><span id="rbTarif">—</span></dd>
+          <dt>Estimasi berat</dt>
+          <dd><span id="rbBerat">—</span></dd>
+          <dt>Antar-jemput</dt>
+          <dd><span id="rbAntar">—</span></dd>
+          <dt>Diskon</dt>
+          <dd><span id="rbDiskon">—</span></dd>
+          <dt>Estimasi total</dt>
+          <dd><span id="rbTotal">—</span></dd>
+        </dl>
+      </aside>
+    </div>
+
+    <!-- Ditampilkan setelah pesanan dan kodenya tersimpan. -->
+    <section id="sukses" hidden>
+      <h2>Pesanan berhasil</h2>
+      <p>Simpan kode ini untuk melacak cucianmu: <span id="kodeSukses"></span></p>
+      <a href="lacak.html">Lacak pesanan</a>
+    </section>
+  </main>
+
+  <footer>
+    <p>WashWish U Were Here! &mdash; Laundry kiloan</p>
+  </footer>
+</body>
+</html>

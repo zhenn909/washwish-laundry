@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin | WashWish U Were Here!</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&amp;family=DM+Sans:wght@400;500;700&amp;display=swap">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script defer src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script defer src="js/data.js"></script>
+  <script defer src="js/storage.js"></script>
+  <script defer src="js/ui.js"></script>
+  <script defer src="js/jquery-fitur.js"></script>
+  <script defer src="js/admin.js"></script>
+</head>
+<body>
+  <header>
+    <div class="bilah-nav">
+      <a class="logo" href="index.html">WashWish <span>U Were Here!</span></a>
+      <button type="button" class="menu-toggle" aria-controls="menuUtama" aria-expanded="false">
+        <span aria-hidden="true">☰</span> Menu
+      </button>
+      <nav id="menuUtama" aria-label="Navigasi utama">
+        <ul>
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="pesan.html">Pesan Laundry</a></li>
+          <li><a href="lacak.html">Lacak Pesanan</a></li>
+          <li><a href="admin.html" class="aktif" aria-current="page">Admin</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1>Admin WashWish</h1>
+    <section id="areaLogin">
+      <h2>Masuk ke dasbor</h2>
+      <form id="formLogin" method="post" novalidate>
+        <div>
+          <label for="pin">PIN admin</label>
+          <input type="password" id="pin" name="pin" autocomplete="current-password"
+                 aria-describedby="errorPin" required>
+          <small class="pesan-error" id="errorPin"></small>
+        </div>
+        <button type="submit">Masuk</button>
+      </form>
+    </section>
+
+    <section id="dashboardAdmin" hidden>
+      <h2>Dasbor pesanan</h2>
+      <button type="button" id="btnKeluar">Keluar</button>
+
+      <div class="statistik">
+        <article class="kartu-statistik">
+          <h3>Total pesanan</h3>
+          <p><span id="statTotalOrder">0</span></p>
+        </article>
+        <article class="kartu-statistik">
+          <h3>Total berat</h3>
+          <p><span id="statTotalKg">0</span> kg</p>
+        </article>
+        <article class="kartu-statistik">
+          <h3>Pendapatan</h3>
+          <p><span id="statPendapatan">Rp0</span></p>
+          <small>dari pesanan selesai</small>
+        </article>
+      </div>
+
+      <div class="toolbar">
+        <div>
+          <label for="cariPesanan">Cari pesanan</label>
+          <input type="search" id="cariPesanan" name="cariPesanan"
+                 placeholder="Cari nama atau kode pesanan">
+        </div>
+        <div>
+          <label for="filterStatus">Filter status</label>
+          <select id="filterStatus" name="filterStatus">
+            <option value="">Semua</option>
+            <option value="Diterima">Diterima</option>
+            <option value="Dicuci">Dicuci</option>
+            <option value="Dikeringkan">Dikeringkan</option>
+            <option value="Disetrika">Disetrika</option>
+            <option value="Siap Diambil">Siap Diambil</option>
+            <option value="Selesai">Selesai</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Pembungkus tabel dapat digulir menggunakan keyboard. -->
+      <div class="gulir-tabel" role="region" aria-label="Daftar pesanan laundry" tabindex="0">
+        <table id="tabelPesanan">
+          <caption>Daftar pesanan laundry</caption>
+          <thead>
+            <tr>
+              <th scope="col">Kode</th>
+              <th scope="col">Pelanggan</th>
+              <th scope="col">Layanan</th>
+              <th scope="col">Berat</th>
+              <th scope="col">Total</th>
+              <th scope="col">Status</th>
+              <th scope="col">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="bodyPesanan"></tbody>
+        </table>
+      </div>
+
+      <!-- Pilihan status dan rincian pelanggan diisi saat modal dibuka. -->
+      <div id="modalDetail" role="dialog" aria-modal="true" aria-labelledby="judulDetail" hidden>
+        <div class="kotak-modal">
+          <h3 id="judulDetail">Detail pesanan <span id="mdKode"></span></h3>
+          <dl id="mdInfo"></dl>
+
+          <form id="formBerat" novalidate>
+            <div>
+              <label for="inputBerat">Berat hasil timbang (kg)</label>
+              <input type="number" id="inputBerat" name="berat" min="2" max="50"
+                     step="any" aria-describedby="errorBeratAdmin">
+              <small class="pesan-error" id="errorBeratAdmin"></small>
+            </div>
+            <div>
+              <label for="pilihStatus">Status pesanan</label>
+              <select id="pilihStatus" name="status" aria-describedby="errorStatusAdmin" required></select>
+              <small class="pesan-error" id="errorStatusAdmin"></small>
+            </div>
+            <button type="submit">Simpan perubahan</button>
+            <button type="button" id="btnTutupModal">Tutup</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>WashWish U Were Here! &mdash; Laundry kiloan</p>
+  </footer>
+</body>
+</html>
