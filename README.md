@@ -2,7 +2,7 @@
 
 Proyek UAS Pemrograman Web 1 untuk pemesanan, pelacakan, dan pengelolaan laundry kiloan. Jalankan melalui server statis, misalnya Live Server di VS Code, lalu buka `index.html`. Pesanan disimpan di localStorage browser dan sesi admin di sessionStorage. PIN demo adalah `2026`.
 
-## Enam fitur utama
+## Tujuh fitur utama
 
 1. Pemesanan layanan
 2. Perhitungan biaya otomatis
@@ -10,10 +10,11 @@ Proyek UAS Pemrograman Web 1 untuk pemesanan, pelacakan, dan pengelolaan laundry
 4. Pemantauan status pengerjaan
 5. Pelacakan pesanan oleh pelanggan
 6. Dashboard admin
+7. Pilihan metode pembayaran dan status pembayaran
 
 Katalog layanan dan estimator biaya di beranda merupakan fitur pendukung.
 
-## Struktur setelah pembersihan
+## Struktur
 
     washwish-laundry/
     ├── index.html
@@ -44,6 +45,12 @@ Katalog layanan dan estimator biaya di beranda merupakan fitur pendukung.
 | jQuery | script.js | `terapkanFilterTabel()` menangani pencarian dan filter status admin. `animasiHasil()` menjalankan fadeIn pada hasil pelacakan. |
 | Validasi form | script.js | `validasiPesanan()` memeriksa kolom dan menampilkan kesalahan. |
 | LocalStorage | script.js | `ambilSemuaPesanan()` dan `simpanSemuaPesanan()` membaca serta menyimpan daftar. |
+| Looping dan object | script.js | `isiMetodeBayar()` mengulang katalog metode. `gambarQrSimulasi()` menggambar pola 21 × 21 dengan dua perulangan. |
+| Selection pembayaran | script.js | `aturCod()` mengikuti pilihan antar-jemput. `simpanDetail()` memeriksa berat untuk Lunas dan pembayaran untuk Selesai. |
+
+## Pembayaran
+
+QRIS hanya simulasi. Pola muncul setelah berat aktual dicatat dan selama pesanan belum lunas. Pembayaran dikonfirmasi oleh admin. Pendapatan dihitung dari pesanan lunas. Pesanan versi ini memakai kunci localStorage `washwish_pesanan_v2`.
 
 ## Waktu pesanan
 

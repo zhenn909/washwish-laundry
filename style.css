@@ -357,7 +357,7 @@ legend { padding-inline: .4rem; }
 label { display: block; margin-bottom: .3rem; font-weight: 700; }
 
 /* Kontrol teks memakai seluruh lebar kolom. */
-input:not([type="checkbox"]), select, textarea {
+input:not([type="checkbox"]):not([type="radio"]), select, textarea {
   display: block;
   width: 100%;
   min-width: 0;
@@ -416,7 +416,8 @@ input.error, select.error, textarea.error { border-color: var(--jingga-tua); }
 
 .kartu-statistik span {
   color: var(--teal);
-  font: 700 clamp(1.75rem, 4vw, 2.75rem)/1.15 var(--judul);
+  font: 700 clamp(1.35rem, 1rem + .65vw, 1.55rem)/1.15 var(--judul);
+  white-space: nowrap;
 }
 
 #hasilEstimator:not(:empty), #hasilLacak:not(:empty), #sukses {
@@ -487,7 +488,14 @@ input.error, select.error, textarea.error { border-color: var(--jingga-tua); }
 .timeline li:last-child::before { background: var(--jingga); }
 
 /* Kartu pendapatan diberi latar pembeda. */
-.statistik { margin-block: 1.5rem; }
+.statistik {
+  margin-block: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  grid-auto-rows: 1fr;
+  align-items: stretch;
+}
+.kartu-statistik { min-width: 0; padding-inline: 1rem; }
+.kartu-statistik p { white-space: nowrap; }
 .kartu-statistik h3 { margin-bottom: .65rem; }
 .kartu-statistik:last-child { background: var(--krem-tua); }
 .toolbar > div { flex: 1 1 13rem; }
@@ -508,7 +516,7 @@ input.error, select.error, textarea.error { border-color: var(--jingga-tua); }
 }
 
 /* Kode, waktu, berat, total, dan status tetap satu baris. */
-#tabelPesanan :is(th, td):is(:nth-child(1), :nth-child(2), :nth-child(5), :nth-child(6)),
+#tabelPesanan :is(th, td):is(:nth-child(1), :nth-child(2), :nth-child(5), :nth-child(6), :nth-child(7)),
 #tabelPesanan .badge {
   white-space: nowrap;
 }
@@ -666,6 +674,63 @@ label[for="estAntar"] {
 }
 
 /* Mulai 600px, menu terlihat dan kartu memakai dua kolom. */
+#pilihanBayar { display: grid; gap: .6rem; }
+.kartu-bayar {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: .65rem;
+  padding: .75rem;
+  border: var(--garis);
+  border-radius: 10px;
+  cursor: pointer;
+}
+.kartu-bayar input { accent-color: var(--teal); margin-top: .4rem; }
+.kartu-bayar small { display: block; font-weight: 400; }
+.kartu-bayar:has(:checked) {
+  background: color-mix(in srgb, var(--teal) 10%, var(--krem));
+  border-color: var(--jingga);
+}
+.kartu-bayar:focus-within { outline: 3px solid var(--jingga); outline-offset: 2px; }
+.kartu-bayar:has(:disabled) { opacity: .65; cursor: default; }
+#petunjukCod { color: var(--cokelat); }
+#grupBayar.error { border-color: var(--jingga-tua); }
+.badge-lunas { background: var(--teal); color: var(--krem); }
+.badge-belum { background: var(--krem); border: 2px solid var(--jingga); color: var(--cokelat); }
+.panel-bayar, .panel-qris {
+  margin-block: 1.25rem;
+  padding: 1rem;
+  border: var(--garis);
+  border-radius: var(--radius);
+  box-shadow: var(--bayangan);
+  background: var(--putih);
+}
+#wadahQris .panel-qris { border-style: dashed; }
+.panel-qris { min-width: 0; }
+.gambar-qris {
+  width: 100%;
+  max-width: 220px;
+  height: auto;
+  aspect-ratio: auto;
+  object-fit: contain;
+  border: var(--garis);
+  background: white;
+  padding: 8px;
+  margin-block: .6rem;
+}
+
+.qr-simulasi {
+  display: grid;
+  grid-template-columns: repeat(21, 1fr);
+  grid-template-rows: repeat(21, 1fr);
+  width: min(168px, 100%);
+  aspect-ratio: 1;
+  border: var(--garis);
+  background: var(--krem);
+  margin-block: .6rem;
+}
+.qr-simulasi .gelap { background: var(--teal); }
+
 @media (min-width: 600px) {
   .menu-toggle { display: none; }
   .bilah-nav nav { display: block; width: auto; }
@@ -676,12 +741,10 @@ label[for="estAntar"] {
     gap: clamp(.7rem, 2vw, 1.75rem);
   }
 
-  #daftarLayanan,
-  .statistik {
+  #daftarLayanan {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .kartu-statistik:last-child { grid-column: 1 / -1; }
 }
 
 /* Mulai 900px, hero dan pemesanan memiliki kolom kanan tersendiri. */
@@ -702,8 +765,6 @@ label[for="estAntar"] {
   }
 
   #ringkasanBiaya { position: sticky; top: 1.5rem; }
-  .statistik { grid-template-columns: 1fr 1fr 1.3fr; }
-  .kartu-statistik:last-child { grid-column: auto; }
 
   /* Nomor dan penghubung mengikuti arah empat kolom. */
   #cara-kerja ol {

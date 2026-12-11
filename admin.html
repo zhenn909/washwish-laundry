@@ -59,7 +59,11 @@
         <article class="kartu-statistik">
           <h3>Pendapatan</h3>
           <p><span id="statPendapatan">Rp0</span></p>
-          <small>dari pesanan selesai</small>
+          <small>dari pesanan lunas</small>
+        </article>
+        <article class="kartu-statistik">
+          <h3>Menunggu pembayaran</h3>
+          <p><span id="statBelumBayar">0</span></p>
         </article>
       </div>
 
@@ -95,6 +99,7 @@
               <th scope="col">Layanan</th>
               <th scope="col">Berat</th>
               <th scope="col">Total</th>
+              <th scope="col">Pembayaran</th>
               <th scope="col">Status</th>
               <th scope="col">Aksi</th>
             </tr>
@@ -120,6 +125,11 @@
               <label for="pilihStatus">Status pesanan</label>
               <select id="pilihStatus" name="status" aria-describedby="errorStatusAdmin" required></select>
               <small class="pesan-error" id="errorStatusAdmin"></small>
+            </div>
+            <div>
+              <label for="pilihBayar">Status pembayaran</label>
+              <select id="pilihBayar" aria-describedby="errorBayarAdmin" required></select>
+              <small class="pesan-error" id="errorBayarAdmin"></small>
             </div>
             <button type="submit">Simpan perubahan</button>
             <button type="button" id="btnTutupModal">Tutup</button>

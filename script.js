@@ -50,12 +50,21 @@ const STATUS_LIST = [
   "Selesai"
 ];
 
+const QRIS_GAMBAR = "img/qris.png";
+
+const METODE_BAYAR = {
+  qris: { nama: "QRIS", keterangan: "Pindai QRIS untuk membayar. Total final mengikuti hasil penimbangan." },
+  outlet: { nama: "Bayar di Outlet", keterangan: "Bayar langsung di outlet saat mengambil cucian." },
+  cod: { nama: "COD (bayar saat jemput/antar)", keterangan: "Bayar tunai ke kurir. Hanya untuk pesanan antar-jemput." }
+};
+const STATUS_BAYAR = ["Belum Dibayar", "Lunas"];
+
 const PIN_ADMIN = "2026";
 
 /* ==========================================================
    BAGIAN 2, PENYIMPANAN
    ========================================================== */
-const KUNCI_PESANAN = "washwish_pesanan";
+const KUNCI_PESANAN = "washwish_pesanan_v2";
 
 // Baca daftar pesanan. Data kosong atau rusak menghasilkan array kosong.
 function ambilSemuaPesanan() {
@@ -164,24 +173,28 @@ function seedDataContoh() {
 
   const contoh = [
     {
+      metodeBayar: "qris", statusBayar: "Belum Dibayar", waktuBayar: null,
       kode: "WW-0001", nama: "Ayu Lestari", hp: "081200000101",
       alamat: "Jalan Kenanga 12", layanan: "reguler", estimasiBerat: 5,
       beratAktual: null, antarJemput: true, tanggal: "2026-12-04",
       jadwal: "Pagi", catatan: "Mohon hubungi sebelum datang.", status: "Diterima"
     },
     {
+      metodeBayar: "outlet", statusBayar: "Belum Dibayar", waktuBayar: null,
       kode: "WW-0002", nama: "Rizki Pratama", hp: "081200000102",
       alamat: "", layanan: "lipat", estimasiBerat: 4,
       beratAktual: 4.2, antarJemput: false, tanggal: "2026-12-03",
       jadwal: "Siang", catatan: "", status: "Dicuci"
     },
     {
+      metodeBayar: "cod", statusBayar: "Belum Dibayar", waktuBayar: null,
       kode: "WW-0003", nama: "Dewi Anggraini", hp: "081200000103",
-      alamat: "", layanan: "reguler", estimasiBerat: 10,
-      beratAktual: 10.5, antarJemput: false, tanggal: "2026-12-02",
-      jadwal: "Pagi", catatan: "Saya ambil sendiri.", status: "Siap Diambil"
+      alamat: "Jalan Mawar 10", layanan: "reguler", estimasiBerat: 10,
+      beratAktual: 10.5, antarJemput: true, tanggal: "2026-12-02",
+      jadwal: "Pagi", catatan: "Hubungi sebelum diantar.", status: "Siap Diambil"
     },
     {
+      metodeBayar: "qris", statusBayar: "Lunas", waktuBayar: "2026-12-01T06:00:00.000Z",
       kode: "WW-0004", nama: "Bima Saputra", hp: "081200000104",
       alamat: "Jalan Melati 24", layanan: "express", estimasiBerat: 3,
       beratAktual: 3.1, antarJemput: true, tanggal: "2026-12-01",
@@ -309,6 +322,65 @@ function ubahMenu() {
   this.setAttribute("aria-expanded", String(terbuka));
 }
 
+// Gambar pola deterministik; pola ini tidak membawa data transaksi.
+function gambarQrSimulasi(kode, wadahEl) {
+  let angka = 0;
+  for (const huruf of kode) angka = (Math.imul(31, angka) + huruf.charCodeAt(0)) >>> 0;
+  const fragmen = document.createDocumentFragment();
+  for (let y = 0; y < 21; y++) {
+    for (let x = 0; x < 21; x++) {
+      angka = (Math.imul(1664525, angka) + 1013904223) >>> 0;
+      let gelap = angka >= 2147483648;
+      if ((y < 7 && (x < 7 || x >= 14)) || (y >= 14 && x < 7)) {
+        const a = x % 7;
+        const b = y % 7;
+        gelap = a === 0 || b === 0 || a === 6 || b === 6 ||
+          (a >= 2 && a <= 4 && b >= 2 && b <= 4);
+      }
+      fragmen.append(buatElemen("span", "", gelap ? "gelap" : ""));
+    }
+  }
+  wadahEl.replaceChildren(fragmen);
+}
+
+// Masukkan gambar ke halaman hanya sesudah berhasil dimuat.
+function buatPanelQris(opsi) {
+  const panel = buatElemen("div", "", "panel-qris");
+  panel.append(buatElemen("h3", "Bayar dengan QRIS"));
+  if (Number.isFinite(opsi.total)) {
+    const label = opsi.final ? "Total final: " : "Estimasi total: ";
+    const nominal = buatElemen("p", label);
+    nominal.append(buatElemen("strong", formatRupiah(opsi.total)));
+    panel.append(nominal);
+    if (!opsi.final) panel.append(buatElemen("small", "Total final dihitung setelah cucian ditimbang."));
+  } else {
+    panel.append(buatElemen("p", "Pilih layanan dan isi berat untuk melihat estimasi total"));
+  }
+
+  const wadah = buatElemen("div");
+  panel.append(wadah);
+  const gambar = document.createElement("img");
+  gambar.alt = "Kode QRIS WashWish";
+  gambar.className = "gambar-qris";
+
+  gambar.addEventListener("load", function () {
+    const peringatan = buatElemen("small");
+    peringatan.append(buatElemen("strong", "Demo proyek UAS Pemrograman Web 1: mohon tidak melakukan pembayaran sungguhan."));
+    wadah.replaceChildren(gambar, buatElemen("p", "QRIS WashWish. Masukkan nominal sesuai total di atas."), peringatan);
+  }, { once: true });
+
+  gambar.addEventListener("error", function () {
+    const pola = buatElemen("div", "", "qr-simulasi");
+    pola.setAttribute("role", "img");
+    pola.setAttribute("aria-label", "Kode QR simulasi");
+    gambarQrSimulasi(opsi.kode || "DEMO", pola);
+    wadah.replaceChildren(pola, buatElemen("strong", "SIMULASI: bukan pembayaran sungguhan"));
+  }, { once: true });
+
+  gambar.src = QRIS_GAMBAR;
+  return panel;
+}
+
 // Siapkan navigasi dan data demo sekali saat dokumen siap.
 function siapkanAntarmuka() {
   const tombol = document.querySelector(".menu-toggle");
@@ -427,7 +499,53 @@ function initBeranda() {
 /* ==========================================================
    BAGIAN 5, HALAMAN PESAN
    ========================================================== */
+// Gunakan instruksi yang sama pada konfirmasi dan hasil pelacakan.
+function instruksiBayar(metode) {
+  switch (metode) {
+    case "qris": return "Scan QRIS di bawah untuk membayar. Total final mengikuti hasil penimbangan; Lunas ditandai admin setelah pembayaran diterima.";
+    case "outlet": return "Silakan bayar di outlet saat mengambil cucian.";
+    case "cod": return "Siapkan uang tunai untuk dibayar ke kurir saat cucian dijemput/diantar.";
+  }
+}
+
+function badgeBayar(status) {
+  const kelas = status === "Lunas" ? "badge-lunas" : "badge-belum";
+  return buatElemen("span", status, "badge " + kelas);
+}
+
 function initPesan() {
+  const grup = document.querySelector("#grupBayar");
+
+  // Bangun kartu radio dari konfigurasi metode pembayaran.
+  function isiMetodeBayar() {
+    const pilihan = document.querySelector("#pilihanBayar");
+    for (const [kunci, metode] of Object.entries(METODE_BAYAR)) {
+      const kartu = buatElemen("label", "", "kartu-bayar");
+      const radio = document.createElement("input");
+      radio.type = "radio";
+      radio.name = "metodeBayar";
+      radio.id = "bayar" + kunci[0].toUpperCase() + kunci.slice(1);
+      radio.value = kunci;
+      kartu.htmlFor = radio.id;
+      const isi = buatElemen("span");
+      isi.append(buatElemen("strong", metode.nama), buatElemen("small", metode.keterangan));
+      kartu.append(radio, isi);
+      pilihan.append(kartu);
+    }
+    document.querySelector("#bayarCod").setAttribute("aria-describedby", "petunjukCod");
+  }
+
+  // Batalkan pilihan COD jika penjemputan dibatalkan.
+  function aturCod() {
+    const cod = document.querySelector("#bayarCod");
+    cod.disabled = !document.querySelector("#antarJemput").checked;
+    document.querySelector("#petunjukCod").hidden = !cod.disabled;
+    if (cod.disabled && cod.checked) {
+      cod.checked = false;
+      tampilkanError(grup, "Pilih metode pembayaran lain, COD hanya untuk antar-jemput");
+    }
+    perbaruiRingkasan();
+  }
   // Susun tanggal lokal tanpa konversi UTC yang bisa menggeser hari.
   function tanggalHariIni() {
     const hari = new Date();
@@ -441,6 +559,7 @@ function initPesan() {
   function bacaFormPesan(form) {
     return {
       nama: form.elements.nama.value.trim(),
+      metodeBayar: form.elements.metodeBayar.value,
       hp: form.elements.hp.value.replace(/[\s-]/g, ""),
       alamat: form.elements.alamat.value.trim(),
       layanan: form.elements.layanan.value,
@@ -456,8 +575,16 @@ function initPesan() {
   function perbaruiRingkasan() {
     const form = document.querySelector("#formPesan");
     const data = bacaFormPesan(form);
+    document.querySelector("#rbBayar").textContent = METODE_BAYAR[data.metodeBayar]?.nama || "—";
     const lengkap = layananValid(data.layanan) && beratValid(data.estimasiBerat);
     const biaya = hitungBiaya(data.layanan, data.estimasiBerat, data.antarJemput);
+
+    const wadah = document.querySelector("#wadahQris");
+    if (data.metodeBayar === "qris") {
+      wadah.replaceChildren(buatPanelQris({ total: lengkap ? biaya.total : null, final: false, kode: null }));
+    } else {
+      wadah.replaceChildren();
+    }
 
     const nilai = {
       rbTarif: formatRupiah(biaya.tarif) + " / kg",
@@ -503,6 +630,12 @@ function initPesan() {
       tampilkanError(kolom.tanggal, "Pilih tanggal hari ini atau setelahnya.");
     }
 
+    if (!Object.hasOwn(METODE_BAYAR, data.metodeBayar)) {
+      tampilkanError(grup, "Pilih metode pembayaran.");
+    } else if (data.metodeBayar === "cod" && !data.antarJemput) {
+      tampilkanError(grup, "Pilih metode pembayaran lain, COD hanya untuk antar-jemput");
+    }
+
     if (!data.jadwal) {
       tampilkanError(kolom.jadwal, "Pilih jadwal penyerahan atau penjemputan.");
     }
@@ -529,6 +662,8 @@ function initPesan() {
       kode = buatKodeOrder();
       const pesanan = {
         ...data,
+        statusBayar: "Belum Dibayar",
+        waktuBayar: null,
         kode,
         beratAktual: null,
         status: "Diterima",
@@ -545,10 +680,18 @@ function initPesan() {
       return;
     }
 
+    document.querySelector("#infoBayarSukses").textContent = instruksiBayar(data.metodeBayar);
     document.querySelector("#kodeSukses").textContent = kode;
     const sukses = document.querySelector("#sukses");
     const tautan = sukses.querySelector("a");
     tautan.href = "lacak.html?kode=" + encodeURIComponent(kode);
+
+    const wadah = document.querySelector("#wadahQrisSukses");
+    wadah.replaceChildren();
+    if (data.metodeBayar === "qris") {
+      const biaya = hitungBiaya(data.layanan, data.estimasiBerat, data.antarJemput);
+      wadah.append(buatPanelQris({ total: biaya.total, final: false, kode }));
+    }
 
     form.hidden = true;
     sukses.hidden = false;
@@ -571,6 +714,13 @@ function initPesan() {
     isiPilihanLayanan(kolom.layanan);
     aturBatasBerat(kolom.estimasiBerat);
     kolom.tanggal.min = tanggalHariIni();
+    isiMetodeBayar();
+    aturCod();
+    kolom.antarJemput.addEventListener("change", aturCod);
+    grup.addEventListener("change", function saatMetodeBerubah() {
+      hapusError(grup);
+      perbaruiRingkasan();
+    });
 
     const pilihan = new URLSearchParams(location.search).get("layanan");
     if (layananValid(pilihan)) kolom.layanan.value = pilihan;
@@ -652,6 +802,23 @@ function initLacak() {
     salinan.querySelector('[data-field="total"]').textContent = estimasi ? total + " (estimasi)" : total;
 
     salinan.querySelector('[data-field="status"]').replaceWith(buatBadgeStatus(pesanan.status));
+    salinan.querySelector('[data-field="metodeBayar"]').textContent = METODE_BAYAR[pesanan.metodeBayar].nama;
+    const pembayaran = salinan.querySelector('[data-field="statusBayar"]');
+    pembayaran.append(badgeBayar(pesanan.statusBayar));
+    if (pesanan.statusBayar === "Lunas") pembayaran.append(" · " + formatWaktu(pesanan.waktuBayar));
+    const instruksi = salinan.querySelector('[data-field="instruksi"]');
+    if (pesanan.metodeBayar === "qris" && pesanan.statusBayar === "Lunas") {
+      instruksi.textContent = "Pembayaran QRIS sudah lunas.";
+    } else {
+      instruksi.textContent = instruksiBayar(pesanan.metodeBayar);
+    }
+    if (pesanan.metodeBayar === "qris" && pesanan.statusBayar === "Belum Dibayar") {
+      instruksi.after(buatPanelQris({
+        total: biaya.total,
+        final: pesanan.beratAktual !== null,
+        kode: pesanan.kode
+      }));
+    }
     isiTimeline(salinan.querySelector(".timeline"), pesanan);
     document.querySelector("#hasilLacak").replaceChildren(salinan);
     animasiHasil();
@@ -768,20 +935,23 @@ function initAdmin() {
     tampilkanAreaAdmin(false);
   }
 
-  // Jumlahkan berat seluruh pesanan dan pendapatan pesanan selesai.
+  // Jumlahkan berat seluruh pesanan dan pendapatan pesanan lunas.
   function renderStatistik(daftar) {
     let kilogram = 0;
     let pendapatan = 0;
+    let belumBayar = 0;
 
     for (const pesanan of daftar) {
       kilogram += Number(pesanan.beratAktual ?? pesanan.estimasiBerat);
-      if (pesanan.status === "Selesai") {
+      if (pesanan.statusBayar === "Belum Dibayar") belumBayar++;
+      if (pesanan.statusBayar === "Lunas") {
         pendapatan += hitungTotalPesanan(pesanan).total;
       }
     }
 
     document.querySelector("#statTotalOrder").textContent = daftar.length;
     document.querySelector("#statTotalKg").textContent = kilogram.toLocaleString("id-ID");
+    document.querySelector("#statBelumBayar").textContent = belumBayar;
     document.querySelector("#statPendapatan").textContent = formatRupiah(pendapatan);
   }
 
@@ -794,7 +964,7 @@ function initAdmin() {
     return tombol;
   }
 
-  // Susun delapan sel tabel dan dua atribut untuk pencarian.
+  // Susun sembilan sel tabel dan dua atribut untuk pencarian.
   function buatBarisPesanan(pesanan) {
     const baris = document.createElement("tr");
     baris.dataset.status = pesanan.status;
@@ -804,6 +974,8 @@ function initAdmin() {
     let berat = biaya.berat.toLocaleString("id-ID") + " kg";
     if (pesanan.beratAktual == null) berat = "est. " + berat;
 
+    const bayar = document.createElement("td");
+    bayar.append(METODE_BAYAR[pesanan.metodeBayar].nama, document.createElement("br"), badgeBayar(pesanan.statusBayar));
     const status = document.createElement("td");
     status.append(buatBadgeStatus(pesanan.status));
 
@@ -821,6 +993,7 @@ function initAdmin() {
       buatElemen("td", LAYANAN[pesanan.layanan].nama),
       buatElemen("td", berat),
       buatElemen("td", formatRupiah(biaya.total)),
+      bayar,
       status,
       aksi
     );
@@ -840,7 +1013,7 @@ function initAdmin() {
     if (terbaru.length === 0) {
       const baris = document.createElement("tr");
       const sel = buatElemen("td", "Belum ada pesanan");
-      sel.colSpan = 8;
+      sel.colSpan = 9;
       baris.append(sel);
       badan.append(baris);
     }
@@ -875,6 +1048,9 @@ function initAdmin() {
     const rincian = [
       ["Dipesan pada", formatWaktu(pesanan.dibuat)],
       ["Nama", pesanan.nama],
+      ["Metode pembayaran", METODE_BAYAR[pesanan.metodeBayar].nama],
+      ["Pembayaran", pesanan.statusBayar === "Lunas"
+        ? "Lunas pada " + formatWaktu(pesanan.waktuBayar) : pesanan.statusBayar],
       ["Nomor HP", pesanan.hp],
       ["Alamat", pesanan.alamat || "—"],
       ["Tanggal", pesanan.tanggal],
@@ -898,6 +1074,10 @@ function initAdmin() {
       pilihan.append(opsi);
     }
     pilihan.value = pesanan.status;
+    const bayar = document.querySelector("#pilihBayar");
+    bayar.replaceChildren();
+    for (const status of STATUS_BAYAR) bayar.append(new Option(status, status));
+    bayar.value = pesanan.statusBayar;
 
     hapusSemuaError(document.querySelector("#formBerat"));
     document.querySelector("#modalDetail").hidden = false;
@@ -950,6 +1130,15 @@ function initAdmin() {
       tampilkanError(input, "Catat berat aktual dulu sebelum mengubah status");
     }
 
+    const bayar = form.querySelector("#pilihBayar");
+    if (!STATUS_BAYAR.includes(bayar.value)) {
+      tampilkanError(bayar, "Pilih status pembayaran.");
+    } else if (bayar.value === "Lunas" && berat === null) {
+      tampilkanError(input, "Catat berat aktual dulu sebelum menandai Lunas");
+    } else if (pilihan.value === "Selesai" && bayar.value !== "Lunas") {
+      tampilkanError(bayar, "Pesanan belum lunas, tandai Lunas dulu sebelum Selesai");
+    }
+
     if (!STATUS_LIST.includes(pilihan.value)) {
       tampilkanError(pilihan, "Pilih status pesanan.");
     }
@@ -966,6 +1155,10 @@ function initAdmin() {
       if (pesanan.kode !== kodeTerbuka) continue;
 
       pesanan.beratAktual = berat;
+      if (pesanan.statusBayar !== bayar.value) {
+        pesanan.statusBayar = bayar.value;
+        pesanan.waktuBayar = bayar.value === "Lunas" ? new Date().toISOString() : null;
+      }
       if (pesanan.status !== pilihan.value) {
         pesanan.status = pilihan.value;
         pesanan.riwayat.push({
@@ -1056,7 +1249,7 @@ function initAdmin() {
       const kosong = document.createElement("tr");
       kosong.className = "hasil-filter-kosong";
       const sel = document.createElement("td");
-      sel.colSpan = 8;
+      sel.colSpan = 9;
       sel.textContent = "Tidak ada pesanan yang cocok";
       kosong.append(sel);
       badan.append(kosong);

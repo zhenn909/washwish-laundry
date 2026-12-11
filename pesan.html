@@ -92,6 +92,13 @@
             </select>
             <small class="pesan-error" id="errorJadwal"></small>
           </div>
+          <fieldset id="grupBayar" tabindex="-1" aria-describedby="errorBayar">
+            <legend>Metode pembayaran</legend>
+            <div id="pilihanBayar"></div>
+            <div id="wadahQris" aria-live="polite"></div>
+            <small id="petunjukCod">COD hanya untuk pesanan antar-jemput</small>
+          </fieldset>
+          <small class="pesan-error" id="errorBayar" aria-live="polite"></small>
           <div>
             <label for="catatan">Catatan tambahan (opsional)</label>
             <textarea id="catatan" name="catatan" rows="3"
@@ -113,6 +120,8 @@
           <dd><span id="rbAntar">—</span></dd>
           <dt>Diskon</dt>
           <dd><span id="rbDiskon">—</span></dd>
+          <dt>Pembayaran</dt>
+          <dd><span id="rbBayar">—</span></dd>
           <dt>Estimasi total</dt>
           <dd><span id="rbTotal">—</span></dd>
         </dl>
@@ -123,6 +132,8 @@
     <section id="sukses" hidden>
       <h2>Pesanan berhasil</h2>
       <p>Simpan kode ini untuk melacak cucianmu: <span id="kodeSukses"></span></p>
+      <p id="infoBayarSukses"></p>
+      <div id="wadahQrisSukses"></div>
       <a href="lacak.html">Lacak pesanan</a>
     </section>
   </main>
